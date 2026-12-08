@@ -1,0 +1,226 @@
+.reels-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #101411;
+  color: #fff;
+}
+
+.reels-header {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px clamp(20px, 5vw, 72px);
+  color: #fff;
+  pointer-events: none;
+}
+
+.reels-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.reels-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: #c5f06b;
+  color: #1b2912;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.reels-header-note {
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.reels-feed {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.reels-feed::-webkit-scrollbar {
+  display: none;
+}
+
+.reel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #202820;
+}
+
+.reel-video,
+.reel-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.reel-video {
+  object-fit: cover;
+}
+
+.reel-shade {
+  background:
+    linear-gradient(0deg, rgb(8 14 9 / 84%) 0%, rgb(8 14 9 / 42%) 28%, transparent 68%),
+    linear-gradient(180deg, rgb(8 14 9 / 38%) 0%, transparent 24%);
+}
+
+.reel-content {
+  width: min(660px, 88vw);
+  padding: 0 0 clamp(80px, 12vh, 132px) clamp(24px, 8vw, 112px);
+}
+
+.reel-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #d3f38c;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.reel-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 22px;
+  color: #fff;
+  font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 28%);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.visit-store-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #c5f06b;
+  color: #1b2912;
+  font-size: 0.95rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.visit-store-button:hover {
+  transform: translateY(-2px);
+  background: #d5f79a;
+}
+
+.visit-store-button:focus-visible,
+.reels-brand:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.visit-store-button span {
+  font-size: 1.05rem;
+}
+
+.reel-counter {
+  position: absolute;
+  right: clamp(24px, 6vw, 80px);
+  bottom: 42px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.reel-counter span {
+  color: rgb(255 255 255 / 62%);
+  font-weight: 500;
+}
+
+.reels-scroll-hint {
+  position: fixed;
+  z-index: 2;
+  right: clamp(24px, 6vw, 80px);
+  bottom: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+.reels-scroll-arrow {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .reels-header {
+    padding: 17px 20px;
+  }
+
+  .reels-header-note {
+    font-size: 0.7rem;
+  }
+
+  .reel-content {
+    width: 92vw;
+    padding: 0 0 112px 24px;
+  }
+
+  .reel-counter {
+    right: 24px;
+    bottom: 38px;
+  }
+
+  .reels-scroll-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit-store-button {
+    transition: none;
+  }
+}

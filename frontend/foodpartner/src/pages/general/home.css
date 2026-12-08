@@ -1,0 +1,261 @@
+/* Full-viewport container */
+.reels-page {
+  position: relative;
+  width: 100%;
+  height: 100dvh; /* Dynamic viewport height works properly on mobile browsers */
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* Optional floating top brand header */
+.reels-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  pointer-events: none;
+}
+
+.reels-brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.reels-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ff4d4f;
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Scroll-snap feed container */
+.reels-feed {
+  width: 100%;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+}
+
+.reels-feed::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Each individual full-screen video slide */
+.reel {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* Prevents skipping multiple reels in one fast swipe */
+  overflow: hidden;
+  background: #000;
+}
+
+/* Video covers entire screen */
+.reel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Bottom gradient overlay for contrast */
+.reel-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.35) 35%,
+    rgba(0, 0, 0, 0) 60%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Bottom overlay holding description + Visit Store button */
+.reel-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 540px;
+}
+
+.reel-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Truncate description to maximum 2 lines */
+.reel-description {
+  margin: 0;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reel-business-name,
+.reel-business-address {
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.reel-business-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reel-business-address {
+  font-size: 0.85rem;
+}
+
+/* Visit Store button at the bottom */
+.visit-store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #111111;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.visit-store-button:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .reels-header {
+    padding: max(17px, env(safe-area-inset-top)) 18px 17px;
+  }
+
+  .reels-brand {
+    font-size: 1rem;
+  }
+
+  .reels-brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .reel-content {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0 20px calc(84px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .reel-eyebrow {
+    font-size: 0.64rem;
+  }
+
+  .reel-description {
+    margin-bottom: 12px;
+    font-size: clamp(1.05rem, 5vw, 1.3rem);
+  }
+
+  .visit-store-button {
+    width: min(100%, 360px);
+    min-height: 48px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .reels-header {
+    padding: 20px clamp(24px, 5vw, 56px);
+  }
+
+  .reel-content {
+    right: auto;
+    bottom: 0;
+    width: min(80vw, 720px);
+    max-width: 720px;
+    padding: 0 0 clamp(88px, 11vh, 120px) clamp(36px, 7vw, 72px);
+    gap: 9px;
+  }
+
+  .reel-description {
+    font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  }
+
+  .visit-store-button {
+    width: fit-content;
+    min-height: 50px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .reel-content {
+    right: auto;
+    bottom: 0;
+    width: min(78vw, 720px);
+    max-width: 720px;
+    padding: 0 0 clamp(100px, 13vh, 140px) clamp(64px, 9vw, 128px);
+  }
+
+  .visit-store-button {
+    width: fit-content;
+    min-height: 52px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .reel-content {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+
+  .reel-description {
+    margin-bottom: 8px;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+  }
+
+  .visit-store-button {
+    min-height: 44px;
+  }
+}
